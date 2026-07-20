@@ -1,0 +1,41 @@
+CREATE TABLE IF NOT EXISTS tourism_feedback (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  email VARCHAR(190) NOT NULL,
+  privacy_choice ENUM('Agree','Disagree') NOT NULL,
+  reviews TEXT NULL,
+  suggestions TEXT NULL,
+  comments TEXT NULL,
+  rating TINYINT UNSIGNED NULL,
+  uploaded_files JSON NULL,
+  ip_address VARCHAR(64) NULL,
+  user_agent VARCHAR(255) NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_created_at (created_at),
+  KEY idx_email (email)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+
+CREATE TABLE IF NOT EXISTS faq_questions (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  topic VARCHAR(60) NOT NULL,
+  name VARCHAR(120) NULL,
+  email VARCHAR(190) NULL,
+  message TEXT NOT NULL,
+  status ENUM('new','replied','closed') NOT NULL DEFAULT 'new',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  ip_address VARCHAR(45) NULL,
+  user_agent VARCHAR(255) NULL,
+  PRIMARY KEY (id),
+  KEY idx_topic (topic),
+  KEY idx_status (status),
+  KEY idx_created (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+
+
+
+ALTER TABLE faq_questions
+MODIFY status ENUM('new','read') NOT NULL DEFAULT 'new';

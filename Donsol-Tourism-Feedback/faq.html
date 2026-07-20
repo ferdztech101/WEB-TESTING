@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donsol Tourism | FAQs</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+<style>
+:root{
+  --blue:#0b3a77;
+  --accent:#ff6b3d;
+  --bg1:#e8f8ff;
+  --bg2:#ece9ff;
+  --card:#ffffff;
+  --text:#111827;
+  --muted:#6b7280;
+  --line:rgba(17,24,39,.10);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:system-ui,Segoe UI,Arial;
+  background:linear-gradient(120deg,var(--bg1),var(--bg2));
+  color:var(--text);
+}
+
+/* HEADER */
+.faq-header{
+  text-align:center;
+  padding:56px 18px 18px;
+}
+.faq-header h1{
+  font-size:32px;
+  margin:0 0 10px;
+  letter-spacing:.2px;
+}
+.faq-header p{
+  margin:0;
+  color:var(--muted);
+}
+
+/* MAIN CARD */
+.faq-card{
+  max-width:1100px;
+  margin:18px auto 80px;
+  background:var(--card);
+  border-radius:10px;
+  padding:34px;
+  box-shadow:0 25px 60px rgba(0,0,0,.12);
+}
+
+/* Fee two-column layout */
+.fee-grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:20px;
+}
+
+.fee-col ul{
+  margin:6px 0 0;
+  padding-left:18px;
+}
+
+.fee-col li{
+  margin:4px 0;
+  font-size:14px;
+}
+
+/* Mobile auto-stack */
+@media(max-width:600px){
+  .fee-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+
+/* TOP BAR: Tabs */
+.tabbar{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+  padding:6px 6px 18px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:22px;
+}
+
+.tabbtn{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  border:1px solid rgba(17,24,39,.12);
+  background:#fff;
+  padding:10px 14px;
+  border-radius:999px;
+  cursor:pointer;
+  font-weight:900;
+  color:var(--blue);
+  user-select:none;
+  transition:.15s;
+}
+.tabbtn:hover{ transform:translateY(-1px); }
+.tabbtn.active{
+  background:linear-gradient(135deg, rgba(11,58,119,.98), rgba(37,99,235,.96));
+  color:#fff;
+  border-color:rgba(37,99,235,.35);
+  box-shadow:0 14px 26px rgba(0,0,0,.14);
+}
+
+.tabbtn .material-symbols-outlined{
+  font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;
+  font-size:20px;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:26px;
+  align-items:start;
+}
+
+/* LEFT FAQ LIST */
+.tabpanel{ display:none; }
+.tabpanel.active{ display:block; }
+
+.faq-item{
+  border:1px solid #eee;
+  border-radius:6px;
+  margin-bottom:14px;
+  overflow:hidden;
+}
+
+.faq-q{
+  width:100%;
+  background:#fff;
+  border:0;
+  padding:16px 18px;
+  font-weight:900;
+  font-size:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  cursor:pointer;
+  text-align:left;
+}
+
+.faq-q .icon{
+  width:28px;height:28px;
+  display:grid;place-items:center;
+  border-radius:5px;
+  border:1px solid rgba(17,24,39,.10);
+  color:var(--blue);
+  background:rgba(37,99,235,.05);
+  font-size:18px;
+  transition:.25s;
+}
+
+.faq-item.active .faq-q .icon{
+  transform:rotate(45deg);
+  background:rgba(255,107,61,.10);
+  color:#c2410c;
+  border-color:rgba(255,107,61,.25);
+}
+
+.faq-a{
+  max-height:0;
+  overflow:hidden;
+  padding:0 18px;
+  transition:.35s ease;
+  color:#374151;
+  line-height:1.55;
+  font-size:14px;
+}
+
+.faq-item.active .faq-a{
+  max-height:420px;
+  padding:14px 18px 18px;
+}
+
+/* RIGHT ASK FORM */
+.side{
+  background:#fafafa;
+  border-radius:8px;
+  padding:22px;
+  border:1px solid rgba(17,24,39,.08);
+}
+
+.side h3{
+  margin:0 0 12px;
+  font-weight:950;
+}
+
+.side p{
+  margin:0 0 14px;
+  color:var(--muted);
+  font-size:13.5px;
+  line-height:1.45;
+}
+
+.side input, .side textarea, .side select{
+  width:100%;
+  padding:12px;
+  margin-bottom:12px;
+  border-radius:5px;
+  border:1px solid rgba(17,24,39,.14);
+  outline:none;
+  background:#fff;
+  font-size:14px;
+}
+.side textarea{ min-height:110px; resize:vertical; }
+
+.side button{
+  width:100%;
+  background:var(--accent);
+  color:#fff;
+  border:0;
+  padding:13px;
+  border-radius:5px;
+  font-weight:900;
+  cursor:pointer;
+}
+.side button:hover{ opacity:.92; }
+
+.small-note{
+  margin-top:10px;
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* =========================
+   FLOATING NAV (FAB)
+   ========================= */
+.fab-wrap{
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 9000;
+  display:flex;
+  flex-direction: column;
+  align-items:flex-end;
+  gap:10px;
+}
+
+.fab{
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  border: 0;
+  cursor:pointer;
+  background: linear-gradient(135deg, rgba(11,58,119,.98), rgba(37,99,235,.96));
+  box-shadow: 0 18px 35px rgba(0,0,0,.22);
+  display:grid;
+  place-items:center;
+  color:#fff;
+}
+.fab:hover{ filter: brightness(1.05); }
+
+.fab .material-symbols-outlined{
+  font-variation-settings:'FILL' 1,'wght' 800,'GRAD' 0,'opsz' 22;
+  font-size: 26px;
+}
+
+.fab-menu{
+  display:none;
+  flex-direction: column;
+  gap:10px;
+  align-items:flex-end;
+}
+
+.fab-wrap.open .fab-menu{
+  display:flex;
+  animation: fabPop .18s ease;
+}
+
+@keyframes fabPop{
+  from{ transform: translateY(6px); opacity:.0; }
+  to{ transform: translateY(0); opacity:1; }
+}
+
+.fab-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  border-radius: 999px;
+  border: 1px solid rgba(17,24,39,.10);
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 14px 28px rgba(0,0,0,.12);
+  padding: 10px 12px;
+  cursor:pointer;
+  user-select:none;
+  font-weight: 950;
+  color: #0b3a77;
+  text-decoration:none;
+}
+
+.fab-item:hover{
+  background: rgba(255,255,255,.98);
+  border-color: rgba(37,99,235,.25);
+}
+
+.fab-item .material-symbols-outlined{
+  color: var(--blue);
+  font-variation-settings:'FILL' 1,'wght' 800,'GRAD' 0,'opsz' 20;
+  font-size: 20px;
+}
+
+.fab-label{
+  font-size: 12.5px;
+  font-weight: 950;
+  color: #0b3a77;
+  white-space: nowrap;
+}
+
+/* label below fab */
+.fab-label-under{
+  margin-top: -5px;
+  font-size: 13px;
+  font-weight: 950;
+  color: #0b3a77;
+  text-align: center;
+  user-select:none;
+  letter-spacing:.3px;
+}
+.fab-label-under.pill{
+  width: auto;
+  padding: 6px 10px;
+}
+
+/* dim overlay */
+.fab-dim{
+  position: fixed;
+  inset:0;
+  background: rgba(0,0,0,.12);
+  backdrop-filter: blur(1px);
+  z-index: 8999;
+  display:none;
+}
+.fab-dim.show{ display:block; }
+
+/* inline success chip (inside form card) */
+.success-inline{
+  display:none;
+  color:#065f46;
+  font-weight:400;
+  font-size:12px;
+}
+.success-inline.show{ display:block; }
+
+
+/* MOBILE */
+@media(max-width:900px){
+  .faq-card{ padding:22px; }
+  .grid{ grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="faq-header">
+  <h1>Frequently Asked Questions</h1>
+  <p>Donsol Tourism Office • Whale Shark & Firefly Activities</p>
+</div>
+
+<div class="faq-card">
+
+  <!-- TAB SWITCH -->
+  <div class="tabbar" role="tablist" aria-label="FAQ categories">
+    <button class="tabbtn active" type="button" data-tab="ws" role="tab" aria-selected="true">
+      <span class="material-symbols-outlined">waves</span>
+      Whale Shark
+    </button>
+    <button class="tabbtn" type="button" data-tab="ff" role="tab" aria-selected="false">
+      <span class="material-symbols-outlined">auto_awesome</span>
+      River Cruise & Firefly
+    </button>
+  </div>
+
+  <div class="grid">
+
+    <!-- LEFT: FAQ PANELS -->
+    <div>
+
+      <!-- =============== Whale Shark FAQs =============== -->
+      <div class="tabpanel active" id="tab-ws" role="tabpanel">
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            How much are the fees for Whale Shark Interaction?
+            <span class="icon">+</span>
+          </button>
+          <div class="faq-a">
+            <b>Motorboat Rental:</b> ₱5,000 per boat (6 pax), good for 3 hours, includes Community Guide (BIO).<br>
+            <b>Registration Fee:</b> ₱100 per head (domestic) and ₱300 per head (foreign).
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            When is the trip schedule?
+            <span class="icon">+</span>
+          </button>
+          <div class="faq-a">
+            The first boat leaves around <b>7:40–8:00 AM</b> depending on recorded sightings.
+            The last boat leaves at <b>2:00 PM</b>. Each trip is up to <b>3 hours</b>.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            Will we see the whale shark for sure?
+            <span class="icon">+</span>
+          </button>
+          <div class="faq-a">
+            Whale shark sightings are <b>not guaranteed</b>. They are wild animals and visibility depends on natural conditions that day.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            Can we touch the whale shark?
+            <span class="icon">+</span>
+          </button>
+          <div class="faq-a">
+            No. Touching is prohibited to protect the whale sharks and ensure sustainable tourism.
+          </div>
+        </div>
+      </div>
+
+      <!-- =============== River Cruise & Firefly FAQs =============== -->
+      <div class="tabpanel" id="tab-ff" role="tabpanel">
+
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            How much are the fees for River Cruise & Firefly Watching?
+            <span class="icon">+</span>
+          </button>
+          <div class="faq-a fee-grid">
+            <div class="fee-col">
+                <b>Motorboat Rental Fee:</b>
+                <ul>
+                <li>₱3,000 per boat</li>
+                <li>Six (6) persons per boat</li>
+                <li>One (1) hour interaction</li>
+                <li>With Tour Guide</li>
+                </ul>
+            </div>
+            <div class="fee-col">
+                <b>Registration Fee:</b>
+                <ul>
+                <li>Domestic: ₱100</li>
+                <li>Foreign: ₱300</li>
+                </ul>
+            </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            What time does the firefly river cruise start?
+            <span class="icon">+</span>
+          </button>
+          <div class="faq-a">
+            The first boat can depart between <b>6:00 PM – 7:00 PM</b> (depends on visitors’ decision).
+            The last boat departs at <b>9:00 PM</b>. Each trip has a minimum duration of <b>1 hour</b>.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            Where are the locations for Firefly Watching?
+            <span class="icon">+</span>
+          </button>
+          <div class="faq-a">
+            <b>Locations:</b><br>
+            • Dawitan Bridge, Barangay Ogod, Donsol, Sorsogon<br>
+            • Tupas Bridge, Barangay Tupas, Donsol, Sorsogon
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            Who can we contact for Firefly Watching?
+            <span class="icon">+</span>
+          </button>
+          <div class="faq-a fee-grid">
+            <div class="fee-col">
+                <b>Tourism Pages:</b>
+                <ul>
+                <li>Facebook: DonsolSorsogonTourism</li>
+                <li>Instagram: donsoldsorsogontourism</li>
+                <li>Email: tourismofficedonsol@gmail.com</li>
+                </ul>
+            </div>
+             <div class="fee-col">
+                <b>Mobile Numbers:</b>
+                <ul>
+                <li>Ogod: 09703163307</li>
+                <li>Tupas: 09156003732</li>
+                </ul>
+            </div>
+
+            </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT: ASK FORM -->
+    <div class="side">
+        <h3>Ask a Question</h3>
+        <p style="margin:0 0 12px;color:#6b7280;font-size:13.5px">Current topic: <b id="topicText">Whale Shark</b></p>
+        <p>If your concern isn’t listed, send us your question. We’ll reply as soon as possible.</p>
+
+        <!-- AUTO TOPIC -->
+        <input type="hidden" id="faqTopic" value="Whale Shark">
+
+        <input id="qName" type="text" placeholder="Name (optional)">
+        <input id="qEmail" type="email" placeholder="Email (optional)">
+        <textarea id="qMessage" placeholder="Write your question..."></textarea>
+
+        <button type="button" id="sendBtn">Send Request</button>
+
+        <div class="small-note" id="sendNote">
+            Tip: Your question will be sent automatically based on selected FAQ tab.
+        </div>
+        </div>
+       
+  </div>
+</div>
+
+<!-- FLOATING NAV DIM -->
+<div id="fabDim" class="fab-dim" aria-hidden="true"></div>
+
+<!-- HOTELS-STYLE FLOATING NAV -->
+<div class="fab-wrap" id="fabWrap" aria-label="Quick navigation">
+
+  <!-- MENU ITEMS -->
+  <div class="fab-menu" id="fabMenu">
+
+    <!-- Back to Feedback -->
+    <a class="fab-item" href="feedback.html" title="Back to Feedback Form">
+      <span class="material-symbols-outlined">assignment</span>
+      <span class="fab-label">Feedback Form</span>
+    </a>
+
+    <a class="fab-item" href="hotels.html" title="Hotels & Stays">
+      <span class="material-symbols-outlined">hotel</span>
+      <span class="fab-label">List Of Hotels</span>
+    </a>
+
+    <!-- Back -->
+    <div class="fab-item" data-nav="back" title="Go back">
+      <span class="material-symbols-outlined">arrow_back</span>
+      <span class="fab-label">Back</span>
+    </div>
+
+  </div>
+
+  <!-- MAIN BUTTON -->
+  <button class="fab" id="fabBtn" type="button" aria-label="Open quick navigation">
+    <span class="material-symbols-outlined" id="fabIcon">menu</span>
+  </button>
+
+  <!-- LABEL UNDER BUTTON -->
+  <div class="fab-label-under pill" id="fabUnderLabel">Menu</div>
+</div>
+
+
+<script>
+/* ============== TAB SWITCH ============== */
+const tabBtns = document.querySelectorAll(".tabbtn");
+const panels = {
+  ws: document.getElementById("tab-ws"),
+  ff: document.getElementById("tab-ff")
+};
+
+tabBtns.forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    const key = btn.getAttribute("data-tab");
+
+    // ACTIVE TAB BUTTON
+    tabBtns.forEach(b=>{
+      const active = (b === btn);
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-selected", active ? "true" : "false");
+      b.setAttribute("tabindex", active ? "0" : "-1");
+    });
+
+    // ACTIVE PANEL
+    Object.keys(panels).forEach(k=>{
+      panels[k].classList.toggle("active", k === key);
+
+      // close accordions when switching tab
+      panels[k].querySelectorAll(".faq-item").forEach(item=>{
+        item.classList.remove("active");
+        const icon = item.querySelector(".icon");
+        if(icon) icon.textContent = "+";
+      });
+    });
+
+    // AUTO TOPIC
+    const topic =
+      (key === "ws") ? "Whale Shark" : "River Cruise & Firefly";
+
+    document.getElementById("faqTopic").value = topic;
+    document.getElementById("topicText").textContent = topic;
+    
+    // SHOW CURRENT TOPIC
+    const hint = document.getElementById("topicHint");
+    if(hint){
+      hint.innerHTML = `Current topic: <b>${topic}</b>`;
+    }
+  });
+});
+
+/* =========================
+   FAB NAV LOGIC
+   ========================= */
+const fabWrap = document.getElementById("fabWrap");
+const fabBtn  = document.getElementById("fabBtn");
+const fabIcon = document.getElementById("fabIcon");
+const fabDim  = document.getElementById("fabDim");
+const fabUnderLabel = document.getElementById("fabUnderLabel");
+
+function fabOpen(){
+  fabWrap.classList.add("open");
+  fabIcon.textContent = "close";
+  fabUnderLabel.textContent = "Close";
+  fabDim.classList.add("show");
+  fabDim.setAttribute("aria-hidden","false");
+}
+function fabClose(){
+  fabWrap.classList.remove("open");
+  fabIcon.textContent = "menu";
+  fabUnderLabel.textContent = "Menu";
+  fabDim.classList.remove("show");
+  fabDim.setAttribute("aria-hidden","true");
+}
+function fabToggle(){
+  fabWrap.classList.contains("open") ? fabClose() : fabOpen();
+}
+
+fabBtn.addEventListener("click", fabToggle);
+fabDim.addEventListener("click", fabClose);
+
+/* FAB Actions */
+fabWrap.querySelectorAll("[data-nav]").forEach(el=>{
+  el.addEventListener("click", ()=>{
+    const action = el.getAttribute("data-nav");
+    fabClose();
+
+    if(action === "top"){
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    if(action === "back"){
+      history.back();
+      return;
+    }
+
+    // switch FAQ tab using your existing tab buttons
+    if(action === "ws" || action === "ff"){
+      document.querySelector(`.tabbtn[data-tab="${action}"]`)?.click();
+      // optional: scroll to tabs area
+      document.querySelector(".tabbar")?.scrollIntoView({ behavior:"smooth", block:"start" });
+      return;
+    }
+  });
+});
+
+
+
+/* ============== ACCORDION (per panel) ============== */
+function bindAccordion(panel){
+  panel.querySelectorAll(".faq-q").forEach(q=>{
+    q.addEventListener("click", ()=>{
+      const item = q.parentElement;
+      const icon = q.querySelector(".icon");
+
+      panel.querySelectorAll(".faq-item").forEach(i=>{
+        if(i !== item){
+          i.classList.remove("active");
+          const ic = i.querySelector(".icon");
+          if(ic) ic.textContent = "+";
+        }
+      });
+
+      const open = item.classList.toggle("active");
+      icon.textContent = open ? "+" : "+";
+    });
+  });
+}
+
+bindAccordion(panels.ws);
+bindAccordion(panels.ff);
+
+/* ============== “Send Request” ============== */
+const sendBtn = document.getElementById("sendBtn");
+const note = document.getElementById("sendNote");
+
+sendBtn.addEventListener("click", async () => {
+  const btn = sendBtn; // always defined
+
+  const topic = document.getElementById("faqTopic").value;
+  const name  = document.getElementById("qName").value.trim();
+  const email = document.getElementById("qEmail").value.trim();
+  const msg   = document.getElementById("qMessage").value.trim();
+
+  const TIP_TEXT = "Tip: Your question will be sent automatically based on selected FAQ tab.";
+
+  if (!msg) {
+    note.textContent = "Please type your question first";
+    note.style.color = "#b45309";
+    return;
+  }
+
+  // SENDING STATE
+  btn.textContent = "Sending...";
+  btn.disabled = true;
+
+  note.textContent = "Sending your question...";
+  note.style.color = "#6b7280";
+
+  const fd = new FormData();
+  fd.append("topic", topic);
+  fd.append("name", name);
+  fd.append("email", email);
+  fd.append("message", msg);
+
+  try {
+    const res = await fetch("api/faq_question_submit.php", {
+      method: "POST",
+      body: fd
+    });
+
+    const data = await res.json().catch(() => null);
+
+    if (!res.ok || !data || !data.ok) {
+      const err = data?.error || "Send failed. Please try again.";
+
+      // ERROR STATE
+      note.textContent = "" + err;
+      note.style.color = "#b91c1c";
+
+      btn.textContent = "Send Request";
+      btn.disabled = false;
+      return;
+    }
+
+    // CLEAR FORM
+    document.getElementById("qName").value = "";
+    document.getElementById("qEmail").value = "";
+    document.getElementById("qMessage").value = "";
+
+    // SUCCESS STATE
+    note.textContent = "Sent! We received your question.";
+    note.style.color = "#065f46";
+
+    // AUTO RESET AFTER 3 SECOND
+    setTimeout(() => {
+      btn.textContent = "Send Request";
+      btn.disabled = false;
+
+      // optional: go back to tip after success disappears
+      note.textContent = TIP_TEXT;
+      note.style.color = "#6b7280";
+    }, 3000);
+
+  } catch (e) {
+    //  NETWORK ERROR
+    note.textContent = "Network error. Please check your connection.";
+    note.style.color = "#b91c1c";
+
+    btn.textContent = "Send Request";
+    btn.disabled = false;
+  }
+});
+
+</script>
+
+</body>
+</html>

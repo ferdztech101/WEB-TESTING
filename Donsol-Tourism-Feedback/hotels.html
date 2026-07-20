@@ -1,0 +1,1206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Donsol • Hotels & Stays</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#eef2f7;
+      --card:#ffffff;
+      --text:#111827;
+      --muted:#6b7280;
+      --line:rgba(17,24,39,.10);
+      --brand:#2563eb;
+      --btn:#0b3a77;
+      --brand2:#1d4ed8;
+      --shadow:0 10px 30px rgba(0,0,0,.10);
+      --radius:6px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x:hidden;
+    }
+    a{color:inherit}
+
+    .wrap{
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 14px 80px;
+      position:relative;
+    }
+
+    /* ===== Topbar ===== */
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 2000;
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(17,24,39,.08);
+      box-shadow: 0 10px 22px rgba(0,0,0,.08);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width: 0;
+    }
+    .logo{
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, rgba(11,58,119,.95), rgba(37,99,235,.92));
+      box-shadow: 0 14px 24px rgba(37,99,235,.20);
+      display:grid;
+      place-items:center;
+      flex: 0 0 auto;
+    }
+    .logo .material-symbols-outlined{
+      color:#fff;
+      font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 22;
+    }
+    .brand h1{
+      margin:0;
+      font-size: 14.5px;
+      font-weight: 950;
+      letter-spacing:.2px;
+      white-space: nowrap;
+      overflow:hidden;
+      text-overflow: ellipsis;
+    }
+    .brand p{
+      margin:2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow:hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn{
+      appearance:none;
+      border:0;
+      border-radius: 9px;
+      padding: 4px 10px;
+      font-weight: 900;
+      cursor:pointer;
+      background: var(--btn);
+      color:#fff;
+      box-shadow: 0 12px 20px rgba(11,58,119,.22);
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      text-decoration:none;
+      flex: 0 0 auto;
+    }
+    .btn:hover{ background: var(--brand2); }
+    .btn.secondary{
+      background: transparent;
+      color: var(--btn);
+      border: 1px solid rgba(11,58,119,.25);
+      box-shadow:none;
+    }
+    .btn .material-symbols-outlined{
+      font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;
+    }
+
+    /* ===== Animated Hero ===== */
+    .hero{
+      margin-top: 14px;
+      border-radius: 9px;
+      overflow:hidden;
+      position:relative;
+      border: 1px solid rgba(17,24,39,.08);
+      box-shadow: 0 16px 44px rgba(0,0,0,.10);
+      background:
+        radial-gradient(900px 280px at 10% 0%, rgba(37,99,235,.18), transparent 60%),
+        radial-gradient(800px 260px at 90% 10%, rgba(11,58,119,.18), transparent 55%),
+        linear-gradient(135deg, rgba(11,58,119,.95), rgba(37,99,235,.88));
+      color:#fff;
+      padding: 18px 16px 16px;
+    }
+    .hero h2{
+      margin:0;
+      font-size: 18px;
+      font-weight: 950;
+      letter-spacing:.3px;
+    }
+    .hero p{
+      margin: 8px 0 0;
+      font-size: 13.5px;
+      line-height:1.5;
+      color: rgba(234,242,255,.95);
+      max-width: 66ch;
+    }
+    .hero .chips{
+      display:flex;
+      flex-wrap: wrap;
+      gap:8px;
+      margin-top: 12px;
+    }
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.13);
+      border: 1px solid rgba(255,255,255,.18);
+      font-weight: 900;
+      font-size: 12.5px;
+      user-select:none;
+      backdrop-filter: blur(10px);
+    }
+    .chip .material-symbols-outlined{
+      font-size: 18px;
+      font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;
+    }
+
+    /* =========================
+   FLOATING NAV (FAB)
+   ========================= */
+.fab-wrap{
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 9000;
+  display:flex;
+  flex-direction: column;
+  align-items:flex-end;
+  gap:10px;
+}
+
+.fab{
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  border: 0;
+  cursor:pointer;
+  background: linear-gradient(135deg, rgba(11,58,119,.98), rgba(37,99,235,.96));
+  box-shadow: 0 18px 35px rgba(0,0,0,.22);
+  display:grid;
+  place-items:center;
+  color:#fff;
+}
+.fab:hover{ filter: brightness(1.05); }
+
+.fab .material-symbols-outlined{
+  font-variation-settings:'FILL' 1,'wght' 800,'GRAD' 0,'opsz' 22;
+  font-size: 26px;
+}
+
+.fab-menu{
+  display:none;
+  flex-direction: column;
+  gap:10px;
+  align-items:flex-end;
+}
+
+.fab-wrap.open .fab-menu{
+  display:flex;
+  animation: fabPop .18s ease;
+}
+
+@keyframes fabPop{
+  from{ transform: translateY(6px); opacity:.0; }
+  to{ transform: translateY(0); opacity:1; }
+}
+
+.fab-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  border-radius: 999px;
+  border: 1px solid rgba(17,24,39,.10);
+  background: rgba(255,255,255,.90);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 14px 28px rgba(0,0,0,.12);
+  padding: 10px 12px;
+  cursor:pointer;
+  user-select:none;
+  font-weight: 950;
+  color: #0b3a77;
+}
+
+.fab-item:hover{
+  background: rgba(255,255,255,.98);
+  border-color: rgba(37,99,235,.25);
+}
+
+.fab-item .material-symbols-outlined{
+  color: var(--brand);
+  font-variation-settings:'FILL' 1,'wght' 800,'GRAD' 0,'opsz' 20;
+  font-size: 20px;
+}
+
+/* small label on the left */
+.fab-label{
+  font-size: 12.5px;
+  font-weight: 950;
+  color: #0b3a77;
+  white-space: nowrap;
+}
+
+/* optional backdrop when menu open */
+.fab-dim{
+  position: fixed;
+  inset:0;
+  background: rgba(0,0,0,.12);
+  backdrop-filter: blur(1px);
+  z-index: 8999;
+  display:none;
+}
+.fab-dim.show{ display:block; }
+
+
+    /* ===== Photo Cover per Accommodation ===== */
+    .cover{
+      position: relative;
+      width: 100%;
+      height: 160px;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(11,58,119,.12), rgba(37,99,235,.14));
+      border-bottom: 1px solid rgba(17,24,39,.06);
+    }
+    .cover img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display:block;
+      transform: scale(1.04);
+      transition: transform .45s ease;
+    }
+    .card:hover .cover img{ transform: scale(1.10); }
+
+    .cover::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: linear-gradient(to bottom, rgba(0,0,0,.22), rgba(0,0,0,0) 55%, rgba(0,0,0,.20));
+      pointer-events:none;
+    }
+
+    .cover-badge{
+      position:absolute;
+      left: 10px;
+      bottom: 10px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.88);
+      border: 1px solid rgba(17,24,39,.10);
+      font-size: 12px;
+      font-weight: 950;
+      color:#0b3a77;
+      box-shadow: 0 10px 18px rgba(0,0,0,.12);
+    }
+    .cover-badge .material-symbols-outlined{
+      font-size: 18px;
+      color:#0b3a77;
+      font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 18;
+    }
+
+    /* Modal image */
+    .modal-photo{
+      margin-top: 10px;
+      width: 100%;
+      height: 210px;
+      border-radius: 9px;
+      overflow:hidden;
+      border: 1px solid rgba(17,24,39,.08);
+      background: rgba(17,24,39,.02);
+    }
+    .modal-photo img{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      display:block;
+    }
+
+    /* floating icons */
+    .floaty{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      opacity: .95;
+    }
+    .bubble{
+      position:absolute;
+      width: 70px;
+      height: 70px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.18);
+      backdrop-filter: blur(10px);
+      display:grid;
+      place-items:center;
+      animation: bob 4.5s ease-in-out infinite;
+    }
+    .bubble .material-symbols-outlined{
+      color: rgba(255,255,255,.95);
+      font-size: 28px;
+      font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 24;
+    }
+    .b1{ top: 14px; right: 14px; animation-duration: 5.2s; }
+    .b2{ bottom: 14px; right: 90px; width: 58px; height: 58px; animation-duration: 4.7s; opacity:.9;}
+    .b3{ bottom: 20px; left: 16px; width: 56px; height: 56px; animation-duration: 5.8s; opacity:.85;}
+    @keyframes bob{
+      0%,100%{ transform: translateY(0); }
+      50%{ transform: translateY(-10px); }
+    }
+
+    .wave{
+      position:absolute;
+      left:-10%;
+      right:-10%;
+      bottom:-40px;
+      height: 140px;
+      opacity: .55;
+      filter: blur(.2px);
+      animation: waveMove 8s linear infinite;
+    }
+    @keyframes waveMove{
+      0%{ transform: translateX(0); }
+      100%{ transform: translateX(80px); }
+    }
+
+    /* ===== Filters ===== */
+    .filters{
+      margin-top: 14px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr .8fr;
+      gap:10px;
+    }
+    .box{
+      background: rgba(255,255,255,.75);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(17,24,39,.08);
+      border-radius: 8px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.06);
+      padding: 12px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .box .material-symbols-outlined{
+      color: var(--brand);
+      font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;
+    }
+    input, select{
+      width:100%;
+      border:0;
+      outline:none;
+      background: transparent;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    select{ cursor:pointer; }
+    @media(max-width: 760px){
+      .filters{ grid-template-columns: 1fr; }
+    }
+
+    /* Label under the main FAB */
+.fab-label-under{
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 900;
+  color: #0b3a77;
+  text-align: center;
+  width: 54px;            /* same as fab width */
+  user-select:none;
+  letter-spacing:.5px;
+}
+
+/* Optional: make label readable on any background */
+.fab-label-under.pill{
+  width: auto;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.82);
+  border: 1px solid rgba(17,24,39,.10);
+  box-shadow: 0 10px 22px rgba(0,0,0,.10);
+  backdrop-filter: blur(10px);
+}
+
+    .fab-menu a {
+      text-decoration: none;
+    }
+
+
+    /* ===== Cards Grid ===== */
+    .grid{
+      margin-top: 14px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media(max-width: 720px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(17,24,39,.08);
+      border-radius: 9px;
+      box-shadow: 0 10px 26px rgba(0,0,0,.08);
+      overflow:hidden;
+      transform: translateY(14px);
+      opacity: 0;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(0,0,0,.10);
+    }
+    .card.show{
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity .55s ease, transform .55s cubic-bezier(.22,.9,.26,1);
+    }
+
+    .card .hd{
+      padding: 14px 14px 10px;
+      border-bottom: 1px solid rgba(17,24,39,.06);
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .name{
+      margin:0;
+      font-size: 15.5px;
+      font-weight: 950;
+      letter-spacing:.2px;
+    }
+    .type{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 950;
+      background: rgba(37,99,235,.08);
+      border: 1px solid rgba(37,99,235,.16);
+      color: #1d4ed8;
+      white-space: nowrap;
+    }
+    .type .material-symbols-outlined{
+      font-size: 18px;
+      font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 18;
+    }
+    .meta{
+      padding: 10px 14px 0;
+      color: var(--muted);
+      font-size: 12.8px;
+      line-height: 1.5;
+    }
+    .meta .row{
+      display:flex;
+      gap:8px;
+      margin-top: 6px;
+      align-items:flex-start;
+    }
+    .meta .material-symbols-outlined{
+      color: rgba(11,58,119,.85);
+      font-size: 18px;
+      transform: translateY(1px);
+      font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 18;
+      flex: 0 0 auto;
+    }
+
+    .bd{
+      padding: 12px 14px 14px;
+    }
+    .actions{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+      margin-top: 10px;
+    }
+    .act{
+      border: 1px solid rgba(17,24,39,.10);
+      background: rgba(17,24,39,.02);
+      border-radius: 4px;
+      padding: 10px 12px;
+      font-weight: 950;
+      text-decoration:none;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      cursor:pointer;
+      user-select:none;
+    }
+    .act:hover{
+      background: rgba(39, 39, 39, 0.06);
+      border-color: rgba(37,99,235,.25);
+    }
+    .act .material-symbols-outlined{
+      color: var(--brand);
+      font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 18;
+    }
+    .act.primary{
+      background: var(--brand2);
+      color:#fff;
+      border-color: transparent;
+      box-shadow: 0 14px 24px rgba(11,58,119,.18);
+    }
+    .act.primary .material-symbols-outlined{ color:#fff; }
+    .act.primary:hover{ background: rgba(1, 207, 53, 0.96); }
+
+    .footnote{
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ===== Modal ===== */
+    .modal{
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      display:none;
+    }
+    .modal.show{ display:block; }
+    .modal-backdrop{
+      position:absolute;
+      inset:0;
+      background: rgba(0,0,0,.35);
+      backdrop-filter: blur(2px);
+      animation: fadeIn .35s ease;
+    }
+    @keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+
+    .modal-card{
+      position: relative;
+      width: min(520px, calc(100% - 28px));
+      margin: 10vh auto 0;
+      background: #fff;
+      border-radius: 9px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.25);
+      padding: 18px 16px 16px;
+      animation: popIn .28s cubic-bezier(.22,.9,.26,1);
+    }
+    @keyframes popIn{
+      from{ transform: translateY(12px) scale(.985); opacity:.0; }
+      to{ transform: translateY(0) scale(1); opacity:1; }
+    }
+    .modal-top{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .modal-top h3{
+      margin:0;
+      font-size: 16px;
+      font-weight: 950;
+    }
+    .xbtn{
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(17,24,39,.10);
+      background:#fff;
+      cursor:pointer;
+      display:grid;
+      place-items:center;
+    }
+    .xbtn:hover{ background: rgba(17,24,39,.03); }
+    .xbtn .material-symbols-outlined{ font-variation-settings:'FILL' 1,'wght' 700,'opsz' 20; }
+
+    .modal-body{
+      margin-top: 10px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color:#374151;
+    }
+    .modal-kv{
+      margin-top: 10px;
+      display:grid;
+      gap:8px;
+    }
+    .kv{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding: 10px 12px;
+      border-radius: 7px;
+      border: 1px solid rgba(17,24,39,.08);
+      background: rgba(17,24,39,.02);
+    }
+    .kv .material-symbols-outlined{
+      color: var(--brand);
+      font-variation-settings:'FILL' 1,'wght' 700,'opsz' 20;
+      transform: translateY(1px);
+    }
+    .kv b{font-weight:950}
+    .kv span{color:#374151; font-weight:650}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo"><span class="material-symbols-outlined">hotel</span></div>
+        <div style="min-width:0">
+          <h1>Hotels, Resorts & Homestays</h1>
+          <p>Donsol, Sorsogon • Tourism Office List</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <h2>Find a place to stay 🏝️</h2>
+      <p>
+        Browse verified accommodations around Donsol — beach resorts, transient houses, and homestays.
+        Use search + filters to quickly find what you need.
+      </p>
+
+      <div class="chips">
+        <div class="chip"><span class="material-symbols-outlined">call</span>Tap to Call</div>
+        <div class="chip"><span class="material-symbols-outlined">mail</span>Tap to Email</div>
+        <div class="chip"><span class="material-symbols-outlined">location_on</span>Open Map</div>
+      </div>
+
+      <div class="floaty">
+        <div class="bubble b1"><span class="material-symbols-outlined">beach_access</span></div>
+        <div class="bubble b2"><span class="material-symbols-outlined">directions_boat</span></div>
+        <div class="bubble b3"><span class="material-symbols-outlined">star</span></div>
+
+        <svg class="wave" viewBox="0 0 1440 320" preserveAspectRatio="none">
+          <path fill="rgba(255,255,255,.22)" d="M0,128L60,149.3C120,171,240,213,360,213.3C480,213,600,171,720,154.7C840,139,960,149,1080,170.7C1200,192,1320,224,1380,240L1440,256L1440,320L0,320Z"></path>
+        </svg>
+      </div>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filters">
+      <div class="box">
+        <span class="material-symbols-outlined">search</span>
+        <input id="q" type="text" placeholder="Search name, barangay, phone, email..." />
+      </div>
+
+      <div class="box">
+        <span class="material-symbols-outlined">location_on</span>
+        <select id="barangay">
+          <option value="">All Barangays</option>
+        </select>
+      </div>
+
+      <div class="box">
+        <span class="material-symbols-outlined">tune</span>
+        <select id="type">
+          <option value="">All Types</option>
+          <option value="Resort">Resort</option>
+          <option value="Homestay">Homestay</option>
+          <option value="Transient">Transient</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- LIST -->
+    <div class="grid" id="grid"></div>
+
+    <div class="footnote">
+      
+    </div>
+  </div>
+
+  <!-- DETAILS MODAL -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Accommodation details">
+      <div class="modal-top">
+        <h3 id="mTitle">Details</h3>
+        <button class="xbtn" type="button" id="mClose" aria-label="Close">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div class="modal-body" id="mDesc"></div>
+      <div class="modal-kv" id="mKV"></div>
+    </div>
+  </div>
+
+
+  <!-- FLOATING NAV -->
+<div id="fabDim" class="fab-dim" aria-hidden="true"></div>
+
+<div class="fab-wrap" id="fabWrap" aria-label="Quick navigation">
+  <div class="fab-menu" id="fabMenu">
+
+    <a class="fab-item" href="feedback.html" title="Back to Feedback form" style="text-decoration:none;">
+      <span class="material-symbols-outlined">assignment</span>
+      <span class="fab-label">Feedback Form</span>
+    </a>
+
+    <a class="fab-item" href="faq.html" title="FAQs">
+      <span class="material-symbols-outlined">help</span>
+      <span class="fab-label">FAQs</span>
+    </a>
+
+    <a class="fab-item" href="feedback.html" title="Go back">
+      <span class="material-symbols-outlined">arrow_back</span>
+      <span class="fab-label">Back</span>
+    </a>
+
+  </div>
+
+  <button class="fab" id="fabBtn" type="button" aria-label="Open quick navigation">
+    <span class="material-symbols-outlined" id="fabIcon">menu</span>
+  </button>
+  <div class="fab-label-under" id="fabUnderLabel">Menu</div>
+</div>
+
+
+<script>
+/* =========================
+   INLINE DEFAULT IMAGE (NO 404 EVER)
+   ========================= */
+const DEFAULT_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b3a77" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#2563eb" stop-opacity="0.20"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#g)"/>
+  <rect x="60" y="60" width="1080" height="580" rx="26" fill="white" fill-opacity="0.55"/>
+  <g fill="#0b3a77" fill-opacity="0.85">
+    <text x="100" y="180" font-family="Arial, sans-serif" font-size="54" font-weight="800">No photo available</text>
+    <text x="100" y="240" font-family="Arial, sans-serif" font-size="28" font-weight="600">Donsol • Hotels & Stays</text>
+  </g>
+  <g fill="#2563eb" fill-opacity="0.50">
+    <circle cx="190" cy="420" r="70"/>
+    <rect x="290" y="350" width="760" height="140" rx="18"/>
+  </g>
+</svg>
+`);
+
+
+/* =========================
+   FLOATING NAV LOGIC
+   ========================= */
+const fabWrap = document.getElementById("fabWrap");
+const fabBtn  = document.getElementById("fabBtn");
+const fabIcon = document.getElementById("fabIcon");
+const fabDim  = document.getElementById("fabDim");
+
+function fabOpen(){
+  fabWrap.classList.add("open");
+  fabIcon.textContent = "close";
+  fabDim.classList.add("show");
+  fabDim.setAttribute("aria-hidden","false");
+}
+function fabClose(){
+  fabWrap.classList.remove("open");
+  fabIcon.textContent = "menu";
+  fabDim.classList.remove("show");
+  fabDim.setAttribute("aria-hidden","true");
+}
+function fabToggle(){
+  if(fabWrap.classList.contains("open")) fabClose();
+  else fabOpen();
+}
+
+fabBtn.addEventListener("click", fabToggle);
+fabDim.addEventListener("click", fabClose);
+
+// handle clicks
+fabWrap.querySelectorAll("[data-nav]").forEach(el => {
+  el.addEventListener("click", () => {
+    const action = el.getAttribute("data-nav");
+
+    // close first (feels snappy)
+    fabClose();
+
+    if(action === "top"){
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    if(action === "bottom"){
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+      return;
+    }
+    if(action === "home"){
+      // go to grid
+      const gridEl = document.getElementById("grid");
+      if(gridEl) gridEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if(action === "back"){
+      history.back();
+      return;
+    }
+  });
+});
+
+
+/* =========================
+   DATA (from your photos)
+   ========================= */
+const STAYS = [
+  {
+    name: "Dancalan Beach Resort",
+    type: "Resort",
+    barangay: "Dancalan",
+    city: "Donsol, Sorsogon",
+    phone: "0999-445-0030",
+    email: "lyn_amor0122@yahoo.com.ph",
+    notes: "Beach resort accommodation.",
+    photo: "images/stays/Dancalan-beach-resort.webp"
+  },
+  {
+    name: "Vitton Beach Resort",
+    type: "Resort",
+    barangay: "Dancalan",
+    city: "Donsol, Sorsogon",
+    phone: "0920-969-3489",
+    eemail: "reservations@vittonandwoodland.com",
+    notes: "Beach resort accommodation.",
+    photo: "images/stays/Vitton-beach-resort.jpg"
+  },
+  {
+    name: "Woodland Beach Resort",
+    type: "Resort",
+    barangay: "Pangpang",
+    city: "Donsol, Sorsogon",
+    phone: "0920-969-3489",
+    email: "reservations@vittonandwoodland.com",
+    notes: "Beach resort accommodation.",
+    photo: "images/stays/Woodland-beach-resort.webp"
+  },
+  {
+    name: "AGM Beachfront Resort and Resto",
+    type: "Resort",
+    barangay: "Dancalan",
+    city: "Donsol, Sorsogon",
+    phone: "0919-688-2264",
+    email: "agmresort@gmail.com",
+    notes: "Beachfront resort with resto.",
+    photo: "images/stays/AGM-beach-resort.webp"
+  },
+  {
+    name: "Amor Farm Beach Resort",
+    type: "Resort",
+    barangay: "Dancalan",
+    city: "Donsol, Sorsogon",
+    phone: "0909-518-1150",
+    email: "amordonsolwhaleshark@gmail.com",
+    notes: "Beach resort accommodation.",
+    photo: "images/stays/Amor-beach-resort.jpg"
+  },
+  {
+    name: "Elysia Beach Resort",
+    type: "Resort",
+    barangay: "Dancalan",
+    city: "Donsol, Sorsogon",
+    phone: "",
+    email: "elysia@live.co.kr",
+    notes: "Beach resort accommodation.",
+    photo: "images/stays/Elysia-beach-resort.jpg"
+  },
+  {
+    name: "Alexandra’s Transient Haus",
+    type: "Transient",
+    barangay: "Poso Pob. (Brgy 5)",
+    city: "Donsol, Sorsogon",
+    phone: "0995-944-3875",
+    email: "19201.abitria.alexandra@gmail.com",
+    notes: "Transient house accommodation.",
+    photo: "" // will use DEFAULT_IMG
+  },
+  {
+    name: "Aguluz Homestay",
+    type: "Homestay",
+    barangay: "Awai",
+    city: "Donsol, Sorsogon",
+    phone: "0918-942-0897",
+    email: "razomarilyn@yahoo.com",
+    notes: "Homestay accommodation.",
+    photo: "images/stays/Aguluz-homestay.jpg"
+  }
+];
+
+/* =========================
+   HELPERS
+   ========================= */
+const grid = document.getElementById("grid");
+const q = document.getElementById("q");
+const barangaySel = document.getElementById("barangay");
+const typeSel = document.getElementById("type");
+
+function esc(s){
+  return String(s||"").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  }[c]));
+}
+function cleanTel(p){
+  return String(p||"").replace(/[^\d+]/g,"");
+}
+function typeIcon(t){
+  if(t === "Resort") return "beach_access";
+  if(t === "Homestay") return "home";
+  if(t === "Transient") return "apartment";
+  return "hotel";
+}
+function makeMapLink(item){
+  const query = encodeURIComponent(`${item.name}, ${item.barangay}, ${item.city}`);
+  return `https://maps.google.com/?q=${query}`;
+}
+
+/* Robust image resolver:
+   - If photo missing -> DEFAULT_IMG (no network request)
+   - If photo exists but fails -> falls back to DEFAULT_IMG (no 404 spam loops)
+*/
+function resolvedImg(photoPath){
+  const p = String(photoPath || "").trim();
+  return p ? p : DEFAULT_IMG;
+}
+
+/* =========================
+   RENDER
+   ========================= */
+function render(items){
+  grid.innerHTML = "";
+
+  items.forEach((it, idx) => {
+    const tel = cleanTel(it.phone);
+    const mail = it.email ? `mailto:${it.email}` : "";
+    const map = makeMapLink(it);
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const imgSrc = resolvedImg(it.photo);
+
+    card.innerHTML = `
+      <div class="cover">
+        <img src="${esc(imgSrc)}" alt="${esc(it.name)} photo"
+             onerror="this.onerror=null; this.src='${esc(DEFAULT_IMG)}';">
+        <div class="cover-badge">
+          <span class="material-symbols-outlined">${typeIcon(it.type)}</span>
+          ${esc(it.barangay)}
+        </div>
+      </div>
+
+      <div class="hd">
+        <div><p class="name">${esc(it.name)}</p></div>
+        <div class="type" title="${esc(it.type)}">
+          <span class="material-symbols-outlined">${typeIcon(it.type)}</span>
+          ${esc(it.type)}
+        </div>
+      </div>
+
+      <div class="meta">
+        <div class="row">
+          <span class="material-symbols-outlined">location_on</span>
+          <div>${esc(it.barangay)}, ${esc(it.city)}</div>
+        </div>
+
+        ${it.phone ? `
+          <div class="row">
+            <span class="material-symbols-outlined">call</span>
+            <div>${esc(it.phone)}</div>
+          </div>
+        ` : ""}
+
+        ${it.email ? `
+          <div class="row">
+            <span class="material-symbols-outlined">mail</span>
+            <div>${esc(it.email)}</div>
+          </div>
+        ` : ""}
+      </div>
+
+      <div class="bd">
+        <div class="actions">
+          <a class="act primary" href="${tel ? `tel:${tel}` : '#'}"
+             ${tel ? "" : "onclick='return false'"} title="${tel ? "Call" : "No phone available"}">
+            <span class="material-symbols-outlined">call</span> Call
+          </a>
+          <a class="act" href="${it.email ? mail : '#'}"
+             ${it.email ? "" : "onclick='return false'"} title="${it.email ? "Email" : "No email available"}">
+            <span class="material-symbols-outlined">mail</span> Email
+          </a>
+          <a class="act" href="${map}" target="_blank" rel="noopener">
+            <span class="material-symbols-outlined">location_on</span> Map
+          </a>
+          <button class="act" type="button" data-details="${idx}">
+            <span class="material-symbols-outlined">info</span> Details
+          </button>
+        </div>
+      </div>
+    `;
+
+    grid.appendChild(card);
+    setTimeout(() => card.classList.add("show"), 80 + (idx * 85));
+  });
+
+  grid.querySelectorAll('button[data-details]').forEach(btn => {
+    const i = Number(btn.dataset.details);
+    const item = items[i];
+    btn.addEventListener("click", () => openDetails(item));
+  });
+}
+
+/* =========================
+   FILTERS
+   ========================= */
+function fillBarangays(){
+  const set = new Set(STAYS.map(x => x.barangay).filter(Boolean));
+  [...set].sort().forEach(b => {
+    const opt = document.createElement("option");
+    opt.value = b;
+    opt.textContent = b;
+    barangaySel.appendChild(opt);
+  });
+}
+function applyFilters(){
+  const term = q.value.trim().toLowerCase();
+  const b = barangaySel.value;
+  const t = typeSel.value;
+
+  const out = STAYS.filter(x => {
+    if(b && x.barangay !== b) return false;
+    if(t && x.type !== t) return false;
+
+    if(!term) return true;
+    const hay = [
+      x.name, x.type, x.barangay, x.city, x.phone, x.email, x.notes
+    ].join(" ").toLowerCase();
+    return hay.includes(term);
+  });
+
+  render(out);
+}
+
+q.addEventListener("input", applyFilters);
+barangaySel.addEventListener("change", applyFilters);
+typeSel.addEventListener("change", applyFilters);
+
+
+
+const fabUnderLabel = document.getElementById("fabUnderLabel");
+
+function fabOpen(){
+  fabWrap.classList.add("open");
+  fabIcon.textContent = "close";
+  fabUnderLabel.textContent = "Close";
+  fabDim.classList.add("show");
+  fabDim.setAttribute("aria-hidden","false");
+}
+
+function fabClose(){
+  fabWrap.classList.remove("open");
+  fabIcon.textContent = "menu";
+  fabUnderLabel.textContent = "Menu";
+  fabDim.classList.remove("show");
+  fabDim.setAttribute("aria-hidden","true");
+}
+
+
+/* =========================
+   MODAL
+   ========================= */
+const modal = document.getElementById("modal");
+const mClose = document.getElementById("mClose");
+const mTitle = document.getElementById("mTitle");
+const mDesc = document.getElementById("mDesc");
+const mKV = document.getElementById("mKV");
+
+function openDetails(it){
+  fabClose(); // ✅ close fab so it won't overlap the modal
+
+  mTitle.textContent = it.name;
+
+  const imgSrc = resolvedImg(it.photo);
+
+  mDesc.innerHTML = `
+    <div class="modal-photo">
+      <img src="${esc(imgSrc)}" alt="${esc(it.name)} photo"
+           onerror="this.onerror=null; this.src='${esc(DEFAULT_IMG)}';">
+    </div>
+    <div style="margin-top:10px;">
+      ${esc(it.notes || "Accommodation details.")}
+    </div>
+  `;
+
+  const map = makeMapLink(it);
+
+  mKV.innerHTML = `
+    <div class="kv">
+      <span class="material-symbols-outlined">${typeIcon(it.type)}</span>
+      <div><b>Type:</b> <span>${esc(it.type)}</span></div>
+    </div>
+    <div class="kv">
+      <span class="material-symbols-outlined">location_on</span>
+      <div><b>Address:</b> <span>${esc(it.barangay)}, ${esc(it.city)}</span></div>
+    </div>
+    <div class="kv">
+      <span class="material-symbols-outlined">call</span>
+      <div><b>Phone:</b> <span>${it.phone ? esc(it.phone) : "Not available"}</span></div>
+    </div>
+    <div class="kv">
+      <span class="material-symbols-outlined">mail</span>
+      <div><b>Email:</b> <span>${it.email ? esc(it.email) : "Not available"}</span></div>
+    </div>
+    <div class="kv">
+      <span class="material-symbols-outlined">map</span>
+      <div><b>Map:</b> <span><a href="${map}" target="_blank" rel="noopener">Open Google Maps</a></span></div>
+    </div>
+  `;
+
+  modal.classList.add("show");
+  modal.setAttribute("aria-hidden", "false");
+}
+
+
+function closeDetails(){
+  modal.classList.remove("show");
+  modal.setAttribute("aria-hidden", "true");
+}
+
+mClose.addEventListener("click", closeDetails);
+modal.addEventListener("click", (e) => {
+  if(e.target.classList.contains("modal-backdrop")) closeDetails();
+});
+document.addEventListener("keydown", (e) => {
+  if(e.key === "Escape" && modal.classList.contains("show")) closeDetails();
+});
+
+/* =========================
+   INIT
+   ========================= */
+fillBarangays();
+render(STAYS);
+</script>
+
+</body>
+</html>

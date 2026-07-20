@@ -1,0 +1,1421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Donsol Tourism Feedback Form</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+  <style>@font-face {font-family: "Barabar";src: url("fonts/barabara-final.otf") format("truetype");font-weight: normal;font-style: normal;}</style>
+
+
+  <style>
+@font-face{
+  font-family:"Barabar";
+  src:url("fonts/barabara-final.otf") format("opentype");
+  font-weight:600;
+  font-style:normal;
+  font-display:swap;
+}
+</style>
+
+<style>
+  :root{
+    --bg:#eef2f7;
+    --card:#ffffff;
+    --text:#111827;
+    --muted:#6b7280;
+    --line:rgba(17,24,39,.12);
+    --brand:#2563eb;
+    --btn: #0b3a77;
+    --brand2:#1d4ed8;
+    --shadow:0 10px 30px rgba(0,0,0,.10);
+    --radius:6px;
+    --dotH: 26.1px;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  .wrap{
+    max-width: 760px;
+    margin: 0 auto 60px;
+    padding: 0 14px;
+  }
+
+ /* =========================
+   DONSOL HEADER (NEW CLASSES)
+   ========================= */
+.donsol-header{
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(9, 46, 255, 0.20);
+  transition: box-shadow .2s ease, border-top-color .2s ease;
+}
+.donsol-header.stuck{
+  box-shadow: 0 10px 26px rgba(12, 69, 255, 0.18);
+  border-top-color: #1d4ed8;
+}
+
+.donsol-banner{
+  position: relative;
+  height: 140px;
+  background: #0b3a77;
+  overflow: hidden;
+}
+
+/* background */
+.donsol-bg{
+  position:absolute;
+  inset:0;
+  display:block;
+}
+.donsol-bg img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* dot strip */
+.donsol-strip{
+  position:absolute;
+  left:0; right:0; bottom:0;
+  height: var(--dotH);
+  background-image: url("images/dot.png");
+  background-repeat: repeat-x;
+  background-position: left bottom;
+  background-size: auto var(--dotH);
+  pointer-events:none;
+  z-index: 2;
+}
+
+/* overlay layout */
+.donsol-overlay{
+  position:absolute;
+  inset:0;
+  
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap: 12px;
+  padding: 12px 14px calc(var(--dotH) + 10px);
+  background: linear-gradient(to right,
+    rgba(11,58,119,.10),
+    rgba(11,58,119,.50)
+  );
+}
+
+/* left side = logos + title */
+.donsol-left{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+/* logos */
+.donsol-logos{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-left: 40px;
+  margin-bottom: 10px;
+}
+.donsol-logos img{
+  height: clamp(18px, 4vw, 32px);
+  width:auto;
+  object-fit:contain;
+  filter: drop-shadow(0 1px 3px rgba(255,255,255,.65));
+}
+
+/* brand text */
+.donsol-brand{
+  font-family: "Barabar", system-ui, sans-serif;
+  font-weight: 900;
+  font-size: clamp(18px, 5.5vw, 26px);
+  line-height: .55;
+  letter-spacing: clamp(2px, 1.2vw, 2px);
+  white-space: nowrap;
+  text-transform: uppercase;
+  color:#004aad;
+  margin-left: 60px;
+  margin-bottom: 10px;
+
+  /* white shadow/glow */
+  text-shadow:
+    0 1px 0 rgba(255,255,255,.70),
+    0 0 7px rgba(255,255,255,.40),
+    0 0 16px rgba(255,255,255,.28);
+}
+.donsol-brand span{
+  display:inline-block;
+  font-weight: 400;
+  font-size: clamp(9px, 2.7vw, 12px);
+  letter-spacing: clamp(2px, 1vw, 4.5px);
+  opacity: .95;
+}
+
+/* contact */
+.donsol-contact{
+  flex: 0 0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  font-size: clamp(10px, 2.6vw, 12px);
+  line-height:1.35;
+  color:#004aad;
+  text-align:center;
+  max-width: 44%;
+  margin-right: 40px;
+}
+.donsol-contact-title{
+  font-size: clamp(11px, 2.8vw, 12.5px);
+  font-weight: 900;
+  color:#004aad;
+  letter-spacing:.3px;
+  margin-right: 45px;
+}
+.donsol-contact-lines{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.donsol-contact-row{
+  display:flex;
+  align-items:flex-start;
+  gap:6px;
+  min-width:0;
+}
+.donsol-contact-row span:last-child{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+/* icons */
+.material-symbols-outlined.donsol-icon{
+  flex: 0 0 18px;              /* fixed icon column width */
+  width: 12px;
+  height:12px;
+  font-size: 14px;
+  line-height: 10px;           /* IMPORTANT: match height */
+  display: inline-flex;        /* fixes baseline weirdness */
+  align-items: center;
+  justify-content: center;
+  transform: translateY(1px);  /* tiny nudge (tune 0–2px if needed) */
+}
+
+@media (max-width: 640px){
+  :root{ --dotH: 21.9px; }
+  .donsol-banner{ height: 150px; } /* IMPORTANT: prevents clipping */
+
+  .donsol-overlay{
+    display:grid !important;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "logos brand"
+      "contact contact";
+    column-gap: 10px;
+    row-gap: 9px;
+    align-items:start !important;
+
+    /* keep contacts above dot strip */
+    padding: 15px 20px calc(var(--dotH) + 20px) !important;
+  }
+
+  /* make logos + brand become grid items */
+  .donsol-left{ display: contents !important; }
+
+  /* logos left */
+  .donsol-logos{
+    grid-area: logos;
+    justify-content:flex-start !important;
+    align-items:center !important;
+    margin: 0 !important;
+    gap: 8px !important;
+  }
+
+  /* title right */
+  .donsol-brand{
+    grid-area: brand;
+    justify-self:end !important;
+    text-align:right !important;
+    margin: 0 !important;
+    line-height: .70 !important;
+    white-space: nowrap !important;
+    font-size: 16px;
+  }
+
+  .donsol-brand span{
+    font-size: 6px;
+  }
+
+  /* contacts centered below */
+  .donsol-contact{
+    grid-area: contact;
+    justify-self:center !important;
+    text-align:center !important;
+    align-items:center !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding-top: 2px !important;
+    gap: 0.5px;
+  }
+
+  .donsol-contact-title{
+    margin: 0 0 2px !important;
+    font-size: 9px !important;
+    text-align:center !important;
+  }
+
+  .donsol-contact-lines{
+    align-items:center !important;
+    gap: 0.5px !important;
+    display: flex;
+    margin-bottom: -10px;
+  }
+
+  .donsol-contact-row{
+    justify-content:center !important;
+    font-size: 8px !important;
+    margin: 0 !important;
+    line-height: .80;
+  }
+
+  .donsol-contact-row span:last-child{
+    white-space: normal !important;
+    word-break: break-word !important;
+    text-align:center !important;
+  }
+
+  .donsol-logos img {
+    height: 26px;
+  }
+
+  .material-symbols-outlined.donsol-icon {
+    margin-bottom: 1px;
+  }
+}
+
+
+
+/* Contact block */
+.contact{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  font-size:12px;                 /* 🔹 smaller text */
+  line-height:1.35;
+  color:#004aad;      /* 🔹 dark tourism blue */
+  text-align:left;
+  margin-right: 40px;
+  
+}
+
+/* Title */
+.contact .tourism{
+  font-size:12.5px;                 /* 🔹 slightly bigger */
+  font-weight:900;
+  color:#004aad;                   /* 🔹 stronger blue */
+  letter-spacing:.3px;
+  
+}
+
+/* rows */
+.contact-lines{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.contact-row{
+  display:flex;
+  align-items:flex-start;
+  gap:6px;
+}
+
+/* Icons */
+.material-symbols-outlined.icon{
+  font-size:14px;                   /* 🔹 smaller icon */
+  line-height:1;
+  color:#004aad;  
+                   /* 🔹 clean blue */
+  font-variation-settings:
+    'FILL' 1,
+    'wght' 500,
+    'GRAD' 0,
+    'opsz' 20;
+  transform: translateY(1px);
+}
+
+  /* ---- White title block ---- */
+  .gform-title{
+    padding: 18px 18px 16px;
+    border-top: 12px solid #4a70a1;
+  }
+  .gform-title h1{
+    margin:0 0 10px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing:.3px;
+  }
+  .gform-title p{
+    margin:0 0 10px;
+    font-size: 14px;
+    line-height:1.6;
+    color:#111827;
+  }
+  .gform-title .sub{
+    margin:0;
+    color:#6b7280;
+    font-size: 13.5px;
+  }
+
+  /* Cards */
+  .card{
+    margin-top: 14px;
+    background: var(--card);
+    box-shadow: 0 6px 18px rgba(0,0,0,.06);
+    border: 1px solid rgba(17,24,39,.08);
+    overflow:hidden;
+  }
+  .card .hd{
+    padding: 16px 16px 10px;
+    border-bottom: 1px solid rgba(17,24,39,.06);
+  }
+  .title{
+    margin:0;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing:.2px;
+  }
+  .sub{
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height:1.5;
+  }
+  .card .bd{
+    padding: 14px 16px 16px;
+  }
+
+  /* =========================
+     EMAIL FIELD — 1 ROW LAYOUT
+     ========================= */
+  .email-row{
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 14px;
+    align-items: center;
+    padding: 16px;
+    border-bottom: 1px solid rgba(17,24,39,.06);
+  }
+  .email-label .title{ margin: 0; }
+  .email-label .sub{ margin: 4px 0 0; }
+  .email-input input{ width: 100%; }
+
+  /* Inputs */
+  label{font-size:13px;color:var(--muted)}
+  .req{color:#ef4444;font-weight:700;margin-left:6px}
+  .field{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  input[type="text"], input[type="email"], textarea{
+    width:100%;
+    padding: 12px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(17,24,39,.16);
+    outline:none;
+    font-size: 14px;
+    background:#fff;
+  }
+  textarea{min-height: 110px; resize: vertical}
+  input:focus, textarea:focus{
+    border-color: rgba(37,99,235,.65);
+    box-shadow: 0 0 0 4px rgba(37,99,235,.12);
+  }
+
+  /* Radio group */
+  .choice{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  /* Clickable cards */
+  .choice-card{
+    cursor: pointer;
+    transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .choice-card:hover{
+    border-color: rgba(37,99,235,.45);
+    background: rgba(37,99,235,.04);
+  }
+  .choice-card:has(input:checked){
+    border-color: #2563eb;
+    background: rgba(37,99,235,.08);
+    box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+  }
+  .choice-card input{ margin-top: 3px; }
+
+  .choice .row{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(17,24,39,.10);
+    background: rgba(17,24,39,.02);
+    height: 100%;
+  }
+  .choice input{transform: translateY(2px)}
+  .choice .lbl{
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 650;
+    line-height:1.3;
+  }
+  .hint{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.35}
+
+  /* Rating label */
+  .rating-label-top{
+    margin: 0 0 6px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #374151;
+    gap: 2px;
+  }
+
+  .rating-wrap{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    padding-top: 6px;
+  }
+  .stars{
+    display:flex;
+    gap:4px;
+    align-items:center;
+  }
+  .starbtn{
+    font-size: 28px;
+    width: 32px;
+    height: 42px;
+    border:0;
+    color: #9ca3af;
+    background: transparent;
+    cursor:pointer;
+    padding:0;
+    display:grid;
+    place-items:center;
+    border-radius: 5px;
+    font-weight: 900;
+  }
+  .starbtn:focus-visible{
+    outline: 3px solid rgba(37,99,235,.35);
+    outline-offset: 2px;
+  }
+  .starbtn.active{ color: #f59e0b; }
+
+  .fab-menu a { text-decoration: none; }
+
+  .rating-bar{
+    display:flex;
+    align-items:center;
+    gap: 12px;
+  }
+  .rating-sep{
+    color:#9ca3af;
+    font-weight:700;
+    user-select:none;
+  }
+  .rating-result{
+    display:flex;
+    align-items:start;
+    font-weight: 700;
+    gap:2px;
+    min-width: clamp(140px, 28vw, 240px);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .rating-num{ color: #f59e0b; }
+  .rating-label{ color: #374151; }
+  .rating-emoji{ font-size: 18px; }
+
+  /* File upload */
+  .filebox{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    border: 1px dashed rgba(17,24,39,.22);
+    border-radius: 7px;
+    padding: 12px;
+    background: rgba(37,99,235,.04);
+  }
+  .filebox .meta{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+  }
+  .filebox .meta b{font-size: 13.5px}
+  .filebox .meta span{font-size: 12.5px;color: var(--muted)}
+  .btn{
+    appearance:none;
+    border:0;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-weight: 800;
+    cursor:pointer;
+    background: var(--btn);
+    color:#fff;
+    box-shadow: 0 10px 20px rgba(37,99,235,.22);
+  }
+  .btn:hover{background: var(--brand2)}
+  .btn.secondary{
+    background: transparent;
+    color: var(--brand);
+    border: 1px solid rgba(37,99,235,.35);
+    box-shadow:none;
+  }
+
+  /* Footer actions */
+  .actions{
+    margin-top: 14px;
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+  .note{
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height:1.45;
+    margin: 6px 0 0;
+  }
+  .error{
+    display:none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: rgba(239,68,68,.10);
+    border: 1px solid rgba(239,68,68,.30);
+    color: #991b1b;
+    font-size: 13px;
+    font-weight: 650;
+  }
+  .success{
+    display:none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: rgba(34,197,94,.10);
+    border: 1px solid rgba(34,197,94,.30);
+    color: #14532d;
+    font-size: 13px;
+    font-weight: 650;
+  }
+
+  /* Label under the main FAB */
+  .fab-label-under{
+    margin-top: 6px;
+    font-size: 14px;
+    display:block;
+    font-weight: 900;
+    color: #0b3a77;
+    text-align: center;
+    width: 54px;
+    user-select:none;
+    letter-spacing:.5px;
+  }
+  .fab-label-under.pill{
+    width: auto;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: rgba(255,255,255,.82);
+    border: 1px solid rgba(17,24,39,.10);
+    box-shadow: 0 10px 22px rgba(0,0,0,.10);
+    backdrop-filter: blur(10px);
+  }
+
+  /* HOTELS-STYLE FLOATING NAV (FAB) */
+  .fab-wrap{
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 9000;
+    display:flex;
+    flex-direction: column;
+    align-items:flex-end;
+    gap:10px;
+  }
+  .fab{
+    width: 54px;
+    height: 54px;
+    border-radius: 999px;
+    border: 0;
+    cursor:pointer;
+    background: linear-gradient(135deg, rgba(11,58,119,.98), rgba(37,99,235,.96));
+    box-shadow: 0 18px 35px rgba(0,0,0,.22);
+    display:grid;
+    place-items:center;
+    color:#fff;
+  }
+  .fab:hover{ filter: brightness(1.05); }
+  .fab .material-symbols-outlined{
+    font-variation-settings:'FILL' 1,'wght' 800,'GRAD' 0,'opsz' 22;
+    font-size: 26px;
+  }
+  .fab-menu{
+    display:none;
+    flex-direction: column;
+    gap:10px;
+    align-items:flex-end;
+  }
+  .fab-wrap.open .fab-menu{
+    display:flex;
+    animation: fabPop .18s ease;
+  }
+  @keyframes fabPop{
+    from{ transform: translateY(6px); opacity:.0; }
+    to{ transform: translateY(0); opacity:1; }
+  }
+  .fab-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    border-radius: 6px;
+    border: 1px solid rgba(17,24,39,.10);
+    background: rgba(255,255,255,.90);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 14px 28px rgba(0,0,0,.12);
+    padding: 10px 12px;
+    cursor:pointer;
+    user-select:none;
+    font-weight: 950;
+    color: #0b3a77;
+    text-decoration:none;
+  }
+  .fab-item:hover{
+    background: rgba(255,255,255,.98);
+    border-color: rgba(37,99,235,.25);
+  }
+  .fab-item .material-symbols-outlined{
+    color: var(--brand);
+    font-variation-settings:'FILL' 1,'wght' 800,'GRAD' 0,'opsz' 20;
+    font-size: 20px;
+  }
+  .fab-label{
+    font-size: 12.5px;
+    font-weight: 950;
+    color: #0b3a77;
+    white-space: nowrap;
+  }
+  .fab-dim{
+    position: fixed;
+    inset:0;
+    background: rgba(0,0,0,.12);
+    backdrop-filter: blur(1px);
+    z-index: 8999;
+    display:none;
+  }
+  .fab-dim.show{ display:block; }
+
+  /* FORM FOOTER */
+  .form-footer{
+    margin-top: 26px;
+    padding: 18px 16px 10px;
+    text-align: center;
+    border-top: 1px solid rgba(17,24,39,.08);
+    margin-bottom: 0px;
+  }
+  .footer-main{
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1d4ed8;
+  }
+  .footer-sub{
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #6b7280;
+  }
+
+  /* SUCCESS MODAL */
+  .modal{
+    position: fixed;
+    inset: 0;
+    display: none;
+    z-index: 5000;
+  }
+  .modal.show{ display: block; }
+  .modal-backdrop{
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.35);
+    backdrop-filter: blur(2px);
+  }
+  .modal-card{
+    position: relative;
+    width: min(420px, calc(100% - 32px));
+    margin: 10vh auto 0;
+    background: #fff;
+    border-radius: 9px;
+    box-shadow: 0 18px 50px rgba(0,0,0,.25);
+    padding: 26px 22px 20px;
+    text-align: center;
+    animation: popIn .18s ease-out;
+  }
+  @keyframes popIn{
+    from{ transform: translateY(10px) scale(.98); opacity: .0; }
+    to{ transform: translateY(0) scale(1); opacity: 1; }
+  }
+  .modal-tourism{
+    margin: 14px 0 8px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(17,24,39,.10);
+    text-align: center;
+  }
+  .modal-tourism-main{
+    font-size: 14px;
+    font-weight: 900;
+    color: #1d4ed8;
+    letter-spacing: .3px;
+    margin-bottom: 4px;
+  }
+  .modal-tourism-sub{
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #6b7280;
+  }
+  .modal-icon{
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 14px;
+  }
+  .modal-icon .ring{
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: rgba(37,99,235,.08);
+  }
+  .modal-icon .ring1{ transform: scale(1.00); }
+  .modal-icon .ring2{ transform: scale(.78); background: rgba(37,99,235,.12); }
+  .modal-icon .check{
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    background: #2563eb;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 12px 24px rgba(37,99,235,.28);
+  }
+  .modal-icon .check .material-symbols-outlined{
+    color: #fff;
+    font-size: 28px;
+    font-variation-settings: 'FILL' 1, 'wght' 700, 'GRAD' 0, 'opsz' 24;
+  }
+  .modal-card h3{
+    margin: 6px 0 8px;
+    font-size: 18px;
+    font-weight: 900;
+    color: #111827;
+  }
+  .modal-card p{
+    margin: 0 0 16px;
+    color: #6b7280;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .modal-btn{
+    width: 160px;
+    height: 40px;
+    border: 0;
+    border-radius: 6px;
+    background: #7ac043;
+    color: #fff;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 12px 22px rgba(122,192,67,.28);
+  }
+  .modal-btn:hover{ filter: brightness(.98); }
+</style>
+
+</head>
+
+<body>
+  <div class="wrap">
+    <!-- ===== HEADER ===== -->
+  <div class="donsol-header">
+    <div class="donsol-banner">
+
+      <picture class="donsol-bg" aria-hidden="true">
+        <source media="(max-width: 640px)"  srcset="images/640.jpg">
+        <source media="(max-width: 1024px)" srcset="images/1024.jpg">
+        <img src="images/bgmain.png" alt="" />
+      </picture>
+
+      <div class="donsol-strip" aria-hidden="true"></div>
+
+      <!-- Overlay -->
+      <div class="donsol-overlay">
+
+        <!-- LEFT SIDE -->
+        <div class="donsol-left">
+          <div class="donsol-logos">
+            <img src="images/LovePhilLogo.png" alt="Love Philippines Logo">
+            <img src="images/donsolLogo.png" alt="Tourism Philippines Logo">
+          </div>
+
+          <div class="donsol-brand">
+            DONSOL<br><span>TOURISM OFFICE</span>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="donsol-contact">
+          <div class="donsol-contact-title">Donsol Tourism Office</div>
+
+          <div class="donsol-contact-lines">
+            <div class="donsol-contact-row">
+              <span class="material-symbols-outlined donsol-icon">mail</span>
+              <span>tourismofficedonsol@gmail.com</span>
+            </div>
+
+            <div class="donsol-contact-row">
+              <span class="material-symbols-outlined donsol-icon">call</span>
+              <span>0917-1323-826</span>
+            </div>
+
+            <div class="donsol-contact-row">
+              <span class="material-symbols-outlined donsol-icon">location_on</span>
+              <span>Donsol, Sorsogon, Philippines</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+
+    <form id="feedbackForm" class="card" novalidate>
+      <div class="gform-title">
+        <h1>DONSOL TOURISM FEEDBACK FORM</h1>
+        <p>
+          Your experience matters to us. This form is a space for you to share your honest
+          feedback, reviews, and suggestions about our tourism services.
+          Your insights help us understand what we’re doing well and where we can do better.
+        </p>
+        <p class="sub">We strive to improve the journey we offer to every visitor.</p>
+      </div>
+
+      <div class="hd email-row">
+          <div class="email-label">
+            <p class="title">Email <span class="req">*</span></p>
+            <p class="sub">Please enter a valid email address.</p>
+          </div>
+
+          <div class="email-input">
+            <input id="email" name="email" type="email" placeholder="Your email" required />
+          </div>
+        </div>
+
+
+     <div class="hd" id="privacySection">
+        <p class="title">Data Privacy Notice <span class="req">*</span></p>
+        <p class="sub">
+          In compliance with the Data Privacy Act of 2012 (RA 10173), all personal information collected
+          through this form will be handled with care and used only for the purpose of improving tourism services.
+          Your data will be kept secure, will not be shared without consent, and will be retained only as long as necessary.
+          <br><br>
+          By completing this form, you agree to the collection and use of your information as stated above.
+        </p>
+      </div>
+      <div class="bd">
+        <div class="choice" role="radiogroup" aria-label="Data privacy consent">
+
+          <!-- AGREE -->
+          <label class="row choice-card" for="agree">
+            <input type="radio" id="agree" name="privacy" value="Agree" required />
+            <div>
+              <div class="lbl">Agree</div>
+              <div class="hint">
+                You consent to data collection and use for service improvement.
+              </div>
+            </div>
+          </label>
+
+          <!-- DISAGREE -->
+          <label class="row choice-card" for="disagree">
+            <input type="radio" id="disagree" name="privacy" value="Disagree" />
+            <div>
+              <div class="lbl">Disagree</div>
+              <div class="hint">
+                If you disagree, you won’t be able to submit this form.
+              </div>
+            </div>
+          </label>
+        </div>
+        <!-- ✅ PUT THIS HERE -->
+        <div id="privacyError" class="error">
+          Please select <b>Agree</b> to continue.
+        </div>
+      </div>
+
+      <div class="hd">
+        <p class="title">Reviews</p>
+        <p class="sub">Share your overall experience. What stood out, what worked well, and what made your visit meaningful.</p>
+      </div>
+      <div class="bd">
+        <div class="field">
+          <textarea id="reviews" name="reviews" placeholder="Your answer"></textarea>
+        </div>
+      </div>
+
+      <div class="hd">
+        <p class="title">Suggestions</p>
+        <p class="sub">Tell us how we can improve. Your ideas help us create better experiences for future visitors.</p>
+      </div>
+      <div class="bd">
+        <div class="field">
+          <textarea id="suggestions" name="suggestions" placeholder="Your answer"></textarea>
+        </div>
+      </div>
+
+      <div class="hd">
+        <p class="title">Comments</p>
+        <p class="sub">Use this space for any additional thoughts or details you’d like us to know.</p>
+      </div>
+      <div class="bd">
+        <div class="field">
+          <textarea id="comments" name="comments" placeholder="Your answer"></textarea>
+        </div>
+      </div>
+
+      <div class="hd">
+        <p class="title">Service Rating</p>
+        <p class="sub">
+          How was your experience with us? Please take a moment to rate our service.
+          Your response helps us grow and serve you better on your next visit.
+        </p>
+      </div>
+      <div class="bd">
+        <div class="rating-wrap">
+          <p class="rating-label-top">Please select your rating</p>
+          <div class="rating-bar">
+            <!-- STARS -->
+            <div class="stars">
+              <button class="starbtn" type="button" aria-label="Rate 1 star">★</button>
+              <button class="starbtn" type="button" aria-label="Rate 2 stars">★</button>
+              <button class="starbtn" type="button" aria-label="Rate 3 stars">★</button>
+              <button class="starbtn" type="button" aria-label="Rate 4 stars">★</button>
+              <button class="starbtn" type="button" aria-label="Rate 5 stars">★</button>
+            </div>
+             <!-- separator -->
+            <span class="rating-sep">=</span>
+            <!-- RESULT -->
+            <div class="rating-result">
+              <span class="rating-num" id="ratingNum">0</span>
+              <span class="rating-label" id="ratingLabel">None</span>
+              <span class="rating-emoji" id="ratingEmoji">😐</span>
+            </div>
+          </div>
+
+          <input type="hidden" id="rating" name="rating" value="">
+        </div>
+
+      </div>
+
+      <div class="hd">
+        <p class="title">Whale Shark Watching Experience (Optional)</p>
+        <p class="sub">
+          Share your photos or videos to be used for Tourism purposes only. You will be properly credited for the files you share.
+        </p>
+      </div>
+      <div class="bd">
+        <div class="filebox">
+          <div class="meta">
+            <b>Upload up to 5 files</b>
+            <span>Audio / video / images • Max 100MB each (depends on your server limits)</span>
+          </div>
+          <div>
+            <input id="files" name="files[]" type="file" multiple accept="image/*,video/*,audio/*" style="display:none" />
+            <button class="btn secondary" type="button" id="pickFileBtn">Add file</button>
+          </div>
+        </div>
+        <p class="note" id="fileList">No files selected.</p>
+      </div>
+
+      <div class="bd">
+        <div id="formError" class="error"></div>
+        <div id="formSuccess" class="success"></div>
+
+        <div class="actions">
+          <button class="btn" type="submit">Submit Your Feedback</button>
+          <button class="btn secondary" type="button" id="clearBtn">Clear form</button>
+        </div>
+
+      </div>
+    </form>
+            <!-- ===== FORM FOOTER ===== -->
+        <div class="form-footer">
+          <p class="footer-main">
+            Thank you for submitting your feedback.
+          </p>
+
+          <p class="footer-sub">
+            © <span id="footerYear"></span> · Created by <b>Donsol Tourism Office</b><br>
+            Whale Shark Capital of the Philippines
+          </p>
+        </div>
+  </div>
+
+    <!-- ===== SUCCESS MODAL ===== -->
+<div id="successModal" class="modal" aria-hidden="true">
+  <div class="modal-backdrop"></div>
+
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="modal-icon">
+      <div class="ring ring1"></div>
+      <div class="ring ring2"></div>
+      <div class="check">
+        <span class="material-symbols-outlined">check</span>
+      </div>
+    </div>
+
+    <h3 id="successTitle">Submitted Successfully</h3>
+    <p id="successMsg">
+      Thank you for sharing your feedback. Your response helps us improve our tourism services.
+    </p>
+
+    <div class="modal-tourism">
+      <div class="modal-tourism-main">Donsol Tourism Office</div>
+      <div class="modal-tourism-sub">
+        <b>Donsol Sorsogon Philippines</b><br>
+        Whale Shark Capital of the Philippines
+      </div>
+    </div>
+
+    <button type="button" class="modal-btn" id="successDoneBtn">Done</button>
+  </div>
+</div>
+
+<!-- HOTELS-STYLE FLOATING NAV -->
+<div id="fabDim" class="fab-dim" aria-hidden="true"></div>
+
+<div class="fab-wrap" id="fabWrap" aria-label="Quick navigation">
+  <div class="fab-menu" id="fabMenu">
+
+    <div class="fab-item" data-nav="privacy" title="Jump to Data Privacy">
+      <span class="material-symbols-outlined">policy</span>
+      <span class="fab-label">Data Privacy</span>
+    </div>
+
+    <a class="fab-item" href="hotels.html" title="Hotels & Stays">
+      <span class="material-symbols-outlined">hotel</span>
+      <span class="fab-label">List Of Hotels</span>
+    </a>
+
+    <a class="fab-item" href="faq.html" title="Frequently Ask Questions">
+      <span class="material-symbols-outlined">help</span>
+      <span class="fab-label">FAQs</span>
+    </a>
+
+    <a class="fab-item" data-nav="back" title="Go back">
+      <span class="material-symbols-outlined">arrow_back</span>
+      <span class="fab-label">Back</span>
+    </a>
+
+  </div>
+
+  <button class="fab" id="fabBtn" type="button" aria-label="Open quick navigation">
+    <span class="material-symbols-outlined" id="fabIcon">menu</span>
+  </button>
+  <div class="fab-label-under" id="fabUnderLabel">Menu</div>
+</div>
+
+  <script>
+  // ===== Rating with label + emoji =====
+  const starButtons = [...document.querySelectorAll(".starbtn")];
+  const ratingInput = document.getElementById("rating");
+
+  const ratingNum   = document.getElementById("ratingNum");
+  const ratingLabel = document.getElementById("ratingLabel");
+  const ratingEmoji = document.getElementById("ratingEmoji");
+
+  const ratingMap = {
+    1: { label: "Poor", emoji: "😞" },
+    2: { label: "Below Average", emoji: "😕" },
+    3: { label: "Average", emoji: "😐" },
+    4: { label: "Good", emoji: "😄" },
+    5: { label: "Very Impressive", emoji: "🤩" }
+  };
+
+  function setRating(n){
+    ratingInput.value = n;
+
+    starButtons.forEach((btn, i) => {
+      btn.classList.toggle("active", i < n);
+    });
+
+    if(n > 0){
+      ratingNum.textContent = `${n} -`;
+      ratingLabel.textContent = ratingMap[n].label;
+      ratingEmoji.textContent = ratingMap[n].emoji;
+    } else {
+      ratingNum.textContent = "";
+      ratingLabel.textContent = " None";
+      ratingEmoji.textContent = " 😐";
+    }
+  }
+
+  starButtons.forEach((btn, i) => {
+    btn.addEventListener("click", () => setRating(i + 1));
+  });
+
+  setRating(0);
+
+  // ===== Sticky header shadow =====
+  const header = document.querySelector('.donsol-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('stuck', window.scrollY > 10);
+  });
+
+  // ===== File picker (FIXED) =====
+  const pickFileBtn = document.getElementById("pickFileBtn");
+  const filesInput  = document.getElementById("files");
+  const fileList    = document.getElementById("fileList");
+
+  pickFileBtn.addEventListener("click", () => filesInput.click());
+
+  filesInput.addEventListener("change", () => {
+    let files = Array.from(filesInput.files);
+
+    // hard limit to 5 (and actually trim the input)
+    if (files.length > 5) {
+      const dt = new DataTransfer();
+      files.slice(0, 5).forEach(f => dt.items.add(f));
+      filesInput.files = dt.files;
+      files = Array.from(filesInput.files);
+    }
+
+    if (!files.length) {
+      fileList.textContent = "No files selected.";
+      return;
+    }
+
+    fileList.textContent = "Selected: " + files.map(f => f.name).join(", ");
+  });
+
+  function scrollToPrivacy(){
+    const section = document.getElementById("privacySection");
+    if(!section) return;
+
+    section.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }
+
+  // ===== Validation + Submit =====
+  const form = document.getElementById("feedbackForm");
+  const privacyError = document.getElementById("privacyError");
+  const formError = document.getElementById("formError");
+  const formSuccess = document.getElementById("formSuccess");
+  const clearBtn = document.getElementById("clearBtn");
+
+  function showError(msg){
+    formSuccess.style.display = "none";
+    formError.textContent = msg;
+    formError.style.display = "block";
+  }
+
+  // ===== Success Modal Controls =====
+  const successModal = document.getElementById("successModal");
+  const successDoneBtn = document.getElementById("successDoneBtn");
+  const successMsg = document.getElementById("successMsg");
+
+  function openSuccessModal(message){
+     fabClose();
+    if (message) successMsg.textContent = message;
+    successModal.classList.add("show");
+    successModal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeSuccessModal(){
+    successModal.classList.remove("show");
+    successModal.setAttribute("aria-hidden", "true");
+  }
+
+  successDoneBtn.addEventListener("click", closeSuccessModal);
+
+  successModal.addEventListener("click", (e) => {
+    if (e.target.classList.contains("modal-backdrop")) closeSuccessModal();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && successModal.classList.contains("show")) closeSuccessModal();
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    formError.style.display = "none";
+    formSuccess.style.display = "none";
+    privacyError.style.display = "none";
+
+    const email = document.getElementById("email");
+    if(!email.value.trim()) return showError("Email is required.");
+    if(!email.checkValidity()) return showError("Please enter a valid email address.");
+
+    // Privacy selection
+    const selectedPrivacy = form.querySelector('input[name="privacy"]:checked')?.value || "";
+
+    if(!selectedPrivacy){
+      privacyError.style.display = "block";
+      showError("Consent is required to submit this form.");
+      scrollToPrivacy();
+      return;
+    }
+
+    if(selectedPrivacy === "Disagree"){
+      privacyError.style.display = "block";
+      showError("You selected Disagree. Please select Agree to submit.");
+      scrollToPrivacy();
+      return;
+    }
+
+    const fd = new FormData(form);
+
+    // Limit files to first 5
+    const allFiles = [...filesInput.files];
+    if(allFiles.length > 5){
+      fd.delete("files[]");
+      allFiles.slice(0,5).forEach(f => fd.append("files[]", f));
+    }
+
+    try{
+      const res = await fetch("api/feedback_submit.php", { method: "POST", body: fd });
+      const raw = await res.text();
+
+      let data = null;
+      try { data = JSON.parse(raw); } catch(e){}
+
+      if(!res.ok || !data || !data.ok){
+        console.log("SERVER RAW RESPONSE:", raw); // ✅ see the PHP error output
+        const msg = (data && data.error) ? data.error : "Server error saving feedback.";
+        return showError(msg);
+      }
+
+      openSuccessModal("Thank you for submitting your feedback.");
+
+      form.reset();
+      setRating(0);
+      fileList.textContent = "No files selected.";
+
+    }catch(err){
+      console.error(err);
+      showError("Network error. Please check your connection.");
+    }
+  }); // ✅ IMPORTANT: closes submit listener
+
+  clearBtn.addEventListener("click", () => {
+    form.reset();
+    setRating(0);
+    fileList.textContent = "No files selected.";
+    formError.style.display = "none";
+    formSuccess.style.display = "none";
+    privacyError.style.display = "none";
+  });
+
+
+/* =========================
+   HOTELS-STYLE FAB NAV LOGIC
+   ========================= */
+const fabWrap = document.getElementById("fabWrap");
+const fabBtn  = document.getElementById("fabBtn");
+const fabIcon = document.getElementById("fabIcon");
+const fabDim  = document.getElementById("fabDim");
+const fabUnderLabel = document.getElementById("fabUnderLabel");
+
+function fabOpen(){
+  fabWrap.classList.add("open");
+  fabIcon.textContent = "close";
+  fabUnderLabel.textContent = "Close";
+  fabDim.classList.add("show");
+  fabDim.setAttribute("aria-hidden","false");
+}
+
+function fabClose(){
+  fabWrap.classList.remove("open");
+  fabIcon.textContent = "menu";
+  fabUnderLabel.textContent = "Menu";
+  fabDim.classList.remove("show");
+  fabDim.setAttribute("aria-hidden","true");
+}
+
+function fabToggle(){
+  fabWrap.classList.contains("open") ? fabClose() : fabOpen();
+}
+
+fabBtn.addEventListener("click", fabToggle);
+fabDim.addEventListener("click", fabClose);
+
+
+fabWrap.querySelectorAll("[data-nav]").forEach(el => {
+  el.addEventListener("click", () => {
+    const action = el.getAttribute("data-nav");
+    fabClose();
+
+    if(action === "top"){
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    if(action === "privacy"){
+      document.getElementById("privacySection")
+        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    if(action === "back"){
+      history.back();
+      return;
+    }
+  });
+});
+
+/* Optional: close FAB when success modal opens */
+const _openSuccessModal = openSuccessModal;
+openSuccessModal = function(message){
+  try{ fabClose(); }catch(e){}
+  _openSuccessModal(message);
+};
+
+
+
+  // ===== Footer year =====
+  document.getElementById("footerYear").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
